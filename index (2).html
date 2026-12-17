@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Faizal B – AI &amp; ML Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a final-year computer science (AI and ML) student. Shows skills, four AI projects with live demos and GitHub links, a data analytics internship, education and certifications. Bright single-page site with frosted glass panels in blue, green and yellow, with dark mode, also called an AI engineer or data analyst portfolio.">
+<style>
+:root{--bg:#eaf6ff;--fg:#0b1f33;--mute:#3b566e;--line:rgba(11,31,51,.18);--soft:#f2f2f2;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.62);--blue:#1a64f0;--green:#0fa968;--yellow:#ffcc29;--g1:#ffe45e;--g2:#5fb4ff;--g3:#52e3a4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06101f;--fg:#eaf4ff;--mute:#a7bfd6;--line:rgba(255,255,255,.2);--soft:#161616;--glass:rgba(14,28,52,.55);--glass2:rgba(255,255,255,.08);--blue:#6db3ff;--green:#3be08f;--yellow:#ffd23f;--g1:#7a6200;--g2:#0b4aa8;--g3:#0a7a52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#06101f;--fg:#eaf4ff;--mute:#a7bfd6;--line:rgba(255,255,255,.2);--soft:#161616;--glass:rgba(14,28,52,.55);--glass2:rgba(255,255,255,.08);--blue:#6db3ff;--green:#3be08f;--yellow:#ffd23f;--g1:#7a6200;--g2:#0b4aa8;--g3:#0a7a52;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 5%,var(--g1),transparent 35%),radial-gradient(circle at 92% 12%,var(--g2),transparent 40%),radial-gradient(circle at 15% 95%,var(--g3),transparent 38%),radial-gradient(circle at 90% 90%,var(--g2),transparent 35%),var(--bg);background-attachment:fixed;color:var(--fg);font:17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line);z-index:5}
+header.nav .wrap{display:flex;gap:22px;align-items:center;justify-content:space-between;height:52px;overflow-x:auto;white-space:nowrap}
+header.nav b{font-size:16px}
+header.nav nav{display:flex;gap:20px;font-size:15px}
+header.nav nav a{text-decoration:none}
+header.nav nav a:hover{text-decoration:underline}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);z-index:10}
+.hero{margin:24px 0 20px;padding:64px 40px 52px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 34px rgba(26,100,240,.16),inset 0 1px 0 rgba(255,255,255,.5)}
+.hero h1{font-size:clamp(44px,10vw,92px);line-height:.98;letter-spacing:-.035em;margin:0 0 22px;padding-bottom:.08em;font-weight:800;background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:clamp(19px,3vw,24px);margin:0 0 14px;font-weight:600}
+.hero p.lead{max-width:60ch;margin:0 0 28px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border:2px solid var(--fg);text-decoration:none;font-weight:600;font-size:15px}
+.btn.fill{background:var(--fg);color:var(--bg)}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.fill:hover{background:var(--bg);color:var(--fg)}
+section{margin:0 0 20px;padding:40px 36px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 34px rgba(26,100,240,.12),inset 0 1px 0 rgba(255,255,255,.5)}
+section h2{font-size:30px;letter-spacing:-.02em;margin:0 0 28px;line-height:1.1}
+.grid{display:grid;grid-template-columns:200px 1fr;gap:10px 32px}
+.grid dt{font-weight:700}
+.grid dd{margin:0 0 14px;color:var(--mute)}
+.proj{display:grid;grid-template-columns:1fr;gap:6px;padding:26px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj h3{margin:0;font-size:22px;line-height:1.25}
+.proj .tech{color:var(--mute);font-size:15px;margin:0}
+.proj ul{margin:6px 0 8px;padding-left:20px;max-width:68ch}
+.proj .links{display:flex;gap:18px;font-weight:600}
+.row{display:grid;grid-template-columns:200px 1fr;gap:6px 32px;margin-bottom:26px}
+.row .when{color:var(--mute);font-size:15px}
+.row h3{margin:0;font-size:19px}
+.row p,.row ul{margin:4px 0 0}
+.row ul{padding-left:20px}
+.cert{padding-left:20px;margin:0}
+.cert li{margin-bottom:8px}
+.contact a.big{font-size:clamp(20px,4.6vw,34px);font-weight:700;word-break:break-word}
+.contact ul{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 26px}
+footer{padding:28px 0 36px;color:var(--mute);font-size:14px}
+.tog{border:2px solid var(--fg);background:var(--bg);color:var(--fg);font:inherit;font-size:14px;font-weight:600;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.tog:hover{background:var(--fg);color:var(--bg)}
+header.nav nav a[aria-current]{text-decoration:underline;font-weight:700}
+#typed{min-height:1.6em;font-size:clamp(17px,2.6vw,21px);margin:0 0 14px}
+#typed::after{content:"|";margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#typed::after{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:14px;padding:3px 13px;border-radius:999px;cursor:pointer}
+.chip:hover,.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.hint,.count{color:var(--mute);font-size:14px;margin:-12px 0 20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.count{margin:0 0 22px;min-height:1.4em}
+.proj[hidden]{display:none}
+.copy{margin-top:16px}
+.btn{border-color:var(--blue);color:var(--blue);background:var(--glass2);border-radius:999px}
+.btn.fill{background:linear-gradient(135deg,var(--blue),#17b3a3);color:#fff;border-color:transparent}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.fill:hover{background:linear-gradient(135deg,#17b3a3,var(--green));color:#fff}
+.tog{border-color:var(--blue);color:var(--blue);background:var(--glass2);border-radius:999px}
+.tog:hover{background:var(--blue);color:#fff}
+.chip{background:var(--glass2);border-color:var(--blue);color:var(--fg)}
+.chip:hover,.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--blue),#17b3a3);border-color:transparent;color:#fff}
+header.nav nav a{padding:3px 10px;border-radius:999px}
+header.nav nav a:hover{background:var(--glass2);text-decoration:none}
+header.nav nav a[aria-current]{background:var(--yellow);color:#0b1f33;text-decoration:none}
+section h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--yellow),var(--green))}
+#typed{color:var(--blue);font-weight:600}
+.proj .links a{color:var(--blue)}
+li::marker{color:var(--green)}
+.contact a.big{background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:640px){.grid,.row{grid-template-columns:1fr}.grid dd{margin-bottom:12px}.hero{padding:40px 22px}section{padding:28px 22px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><b>Mohamed Faizal B</b>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav><button type="button" class="tog" id="theme">Dark mode</button></div></header>
+
+<main class="wrap">
+<div class="hero">
+<h1>Mohamed Faizal B</h1>
+<p class="role">Final-year B.E. CSE (AI &amp; ML) student</p>
+<p id="typed" aria-hidden="true">I build computer vision apps.</p>
+<p class="lead">I build machine learning and data projects, from computer vision to document chatbots, and I’m looking for an entry-level role in AI, Machine Learning or Data Analytics.</p>
+<div class="btns"><a class="btn fill" href="#projects">View projects</a><a class="btn" href="mailto:mohamedfaizal8483@gmail.com">Email me</a><a class="btn" href="https://github.com/faizal-afk" target="_blank" rel="noopener">GitHub</a></div>
+</div>
+
+<section id="about">
+<h2>About</h2>
+<p style="max-width:64ch;margin:0">I’m a motivated final-year Computer Science and Engineering (AI &amp; ML) student at Saranathan College of Engineering in Trichy, graduating in 2027. I have a solid foundation in Python, SQL, Machine Learning, Deep Learning and NLP, and I enjoy turning ideas into working, deployed apps. I’m looking for an entry-level role where I can apply my analytical and problem-solving skills and keep learning.</p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<p class="hint">Click a skill to see the projects that use it.</p>
+<dl class="grid" style="margin:0">
+<dt>Programming</dt><dd>Python, SQL, Java (Basics), HTML, CSS</dd>
+<dt>AI &amp; ML</dt><dd>Machine Learning, Deep Learning, Neural Networks, NLP, Computer Vision, Generative AI, LLMs, RAG, PyTorch, LangChain</dd>
+<dt>Data Analytics</dt><dd>Data Cleaning, Data Analysis, Power BI, Excel, Pivot Tables</dd>
+<dt>Tools</dt><dd>Flask, REST API, SQLite, Streamlit, Git, GitHub</dd>
+</dl>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="filters" role="group" aria-label="Filter projects"><button type="button" class="chip" data-t="">All</button><button type="button" class="chip" data-t="Computer Vision">Computer Vision</button><button type="button" class="chip" data-t="NLP">NLP</button><button type="button" class="chip" data-t="RAG">RAG</button><button type="button" class="chip" data-t="Flask">Flask apps</button></div>
+<p class="count" id="count" aria-live="polite"></p>
+<article class="proj">
+<h3>Industrial Defect Detection AI</h3>
+<p class="tech">Python, Deep Learning, PyTorch, Flask, Computer Vision, MVTec AD</p>
+<ul><li>Trained an autoencoder model to detect defects in product images.</li><li>Built a web app that shows the defect score and heatmap, and deployed it online.</li></ul>
+<div class="links"><a href="https://industrialdefectivesystem.onrender.com/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/faizal-afk/INDUSTRIALdefectivesystem" target="_blank" rel="noopener">GitHub</a></div>
+</article>
+<article class="proj">
+<h3>RAG Chatbot for PDF Documents</h3>
+<p class="tech">Python, Machine Learning, LangChain, ChromaDB, Ollama, Llama 3.2, Streamlit</p>
+<ul><li>Built a chatbot that answers questions from PDF files and shows the source page.</li><li>Used Retrieval-Augmented Generation (RAG) with ChromaDB and Llama 3.2.</li></ul>
+<div class="links"><a href="https://rag-chatbotpdf-1.onrender.com/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/faizal-afk/RAG-CHATBOT-PDF" target="_blank" rel="noopener">GitHub</a></div>
+</article>
+<article class="proj">
+<h3>AI Resume Analyzer</h3>
+<p class="tech">Python, Machine Learning, Flask, NLP, TF-IDF, pdfplumber</p>
+<ul><li>Built a tool that scores a resume against a job description using NLP.</li><li>Shows matching and missing skills and creates a role-based resume.</li></ul>
+<div class="links"><a href="https://resumeaanalyzer-1.onrender.com/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/faizal-afk/AI-Resume-Analyze" target="_blank" rel="noopener">GitHub</a></div>
+</article>
+<article class="proj">
+<h3>AI-Enabled Foreign Product Trading System</h3>
+<p class="tech">Python, Deep Learning, Flask, REST API, SQLite</p>
+<ul><li>Converts foreign product prices to INR using a live exchange-rate API.</li><li>Added product recommendations and fraud checks with admin review.</li></ul>
+<div class="links"><a href="https://foreigntradingsystem-2.onrender.com/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/faizal-afk/Foreign-Trading-System-" target="_blank" rel="noopener">GitHub</a></div>
+</article>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<div class="row"><div class="when">On-site, 15 days</div><div><h3>Data Analytics Intern, VDart</h3>
+<ul><li>Cleaned, queried and analyzed data using Python, SQL and Excel to support reporting.</li><li>Built a Power BI dashboard and presented key insights using Pivot Tables.</li></ul></div></div>
+<h2 style="font-size:22px;margin:36px 0 18px">Certifications and activities</h2>
+<ul class="cert">
+<li>Applied Machine Learning and AI (Foundational), CII with HP Centre for AI, NCVET-recognised, Jun 2026</li>
+<li>GenAI Powered Data Analytics Job Simulation, Tata (Forage), Jun 2026</li>
+<li>Python, SQL and Java Certifications, HackerRank</li>
+<li>Participant: Hackwell Hackathon, CyberHeals Bug-Finding Event, Pict-O-Connect Technical Event</li>
+</ul>
+</section>
+
+<section id="education">
+<h2>Education</h2>
+<div class="row"><div class="when">Aug 2023 – Apr 2027</div><div><h3>B.E. Computer Science and Engineering (AI &amp; ML)</h3><p>Saranathan College of Engineering. CGPA: 7.57</p></div></div>
+<div class="row"><div class="when">Mar 2023</div><div><h3>Higher Secondary (HSE)</h3><p>SBIOA Matriculation Higher Secondary School. 82%</p></div></div>
+<div class="row" style="margin-bottom:0"><div class="when">Mar 2021</div><div><h3>Secondary School (SSLC)</h3><p>Vasavi Vidhyalaya Matriculation School. 100%</p></div></div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact</h2>
+<a class="big" href="mailto:mohamedfaizal8483@gmail.com">mohamedfaizal8483@gmail.com</a><br><button type="button" class="tog copy" id="copy">Copy email</button>
+<ul>
+<li><a href="tel:+919342964870">+91 93429 64870</a></li>
+<li>Trichy, Tamil Nadu</li>
+<li><a href="https://linkedin.com/in/mohamed-faizal-286136414" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="https://github.com/faizal-afk" target="_blank" rel="noopener">GitHub</a></li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">Tamil, English. © 2026 Mohamed Faizal B</div></footer>
+<script>
+(function(){
+var root=document.documentElement;
+var tb=document.getElementById('theme');
+function isDark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+function setBtn(){tb.textContent=isDark()?'Light mode':'Dark mode'}
+tb.onclick=function(){root.dataset.theme=isDark()?'light':'dark';setBtn()};setBtn();
+var el=document.getElementById('typed'),ph=['I build computer vision apps.','I build RAG chatbots over documents.','I turn data into dashboards.','I deploy ML models as web apps.'];
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var i=0,j=0,del=false;(function tick(){var s=ph[i];j+=del?-1:1;el.textContent=s.slice(0,j);var d=del?28:55;if(!del&&j===s.length){del=true;d=1600}else if(del&&j===0){del=false;i=(i+1)%ph.length;d=350}setTimeout(tick,d)})()}
+var projs=[].slice.call(document.querySelectorAll('.proj')),fb=[].slice.call(document.querySelectorAll('.filters button')),chips=[],cnt=document.getElementById('count');
+function apply(t,go){
+var vis=[];
+projs.forEach(function(p){var ok=!t||p.textContent.toLowerCase().indexOf(t.toLowerCase())>-1;p.hidden=!ok;if(ok)vis.push(p)});
+vis.forEach(function(p,k){p.style.borderTop=k?'':'0';p.style.paddingTop=k?'':'0'});
+fb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))});
+chips.forEach(function(b){b.setAttribute('aria-pressed',String(b.textContent===t))});
+cnt.textContent=!t?'':vis.length?'Showing '+vis.length+' of '+projs.length+' projects for '+t+'.':'No project lists '+t+'. See Experience for where I used it.';
+if(go&&t)document.getElementById('projects').scrollIntoView();
+}
+fb.forEach(function(b){b.onclick=function(){apply(b.dataset.t,false)}});
+document.querySelectorAll('.grid dd').forEach(function(dd){
+var items=dd.textContent.split(', ');dd.textContent='';
+var w=document.createElement('div');w.className='chips';
+items.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed','false');
+b.onclick=function(){var cur=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'})[0];apply(cur&&cur.textContent===t?'':t,!(cur&&cur.textContent===t))};
+w.appendChild(b);chips.push(b)});
+dd.appendChild(w)});
+apply('',false);
+var links=[].slice.call(document.querySelectorAll('header.nav nav a'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(function(s){io.observe(s)})}
+var cb=document.getElementById('copy'),mail='mohamedfaizal8483@gmail.com';
+cb.onclick=function(){
+function done(m){cb.textContent=m;setTimeout(function(){cb.textContent='Copy email'},2000)}
+try{navigator.clipboard.writeText(mail).then(function(){done('Copied')},fb2)}catch(e){fb2()}
+function fb2(){try{var ta=document.createElement('textarea');ta.value=mail;document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);done(ok?'Copied':'Copy failed')}catch(e){done('Copy failed')}}
+};
+})();
+</script>
+</body>
+</html>
